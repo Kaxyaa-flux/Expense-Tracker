@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-lavender: #BC92CD;
+  --color-amethyst: #844CAD;
+  --color-deep-purple: #5F3F96;
+  --color-dark-indigo: #3C2C59;
+  --color-navy: #0F153A;
+
+  /* Semantic Theme Variables */
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-card: var(--theme-card);
+  --color-textPrimary: var(--theme-text-primary);
+  --color-textSecondary: var(--theme-text-secondary);
+  --color-border: var(--theme-border);
+  
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-secondary: var(--theme-secondary);
+  --color-secondary-hover: var(--theme-secondary-hover);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.4s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-down: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+:root {
+  /* Light Theme */
+  --theme-background: #F7F2FA;
+  --theme-surface: #FFFFFF;
+  --theme-card: #FFFFFF;
+  --theme-text-primary: #0F153A;
+  --theme-text-secondary: #3C2C59;
+  --theme-border: #BC92CD;
+  
+  --theme-primary: #5F3F96;
+  --theme-primary-hover: #3C2C59;
+  --theme-secondary: #844CAD;
+  --theme-secondary-hover: #5F3F96;
+  --theme-accent: #844CAD;
+  --theme-accent-hover: #5F3F96;
+}
+
+.dark {
+  /* Dark Theme */
+  --theme-background: #0F153A;
+  --theme-surface: #3C2C59;
+  --theme-card: #3C2C59;
+  --theme-text-primary: #FFFFFF;
+  --theme-text-secondary: #BC92CD;
+  --theme-border: #5F3F96;
+  
+  --theme-primary: #BC92CD;
+  --theme-primary-hover: #FFFFFF;
+  --theme-secondary: #844CAD;
+  --theme-secondary-hover: #BC92CD;
+  --theme-accent: #844CAD;
+  --theme-accent-hover: #BC92CD;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@layer base {
+  html, body {
+    @apply antialiased text-textPrimary bg-background m-0 p-0 transition-colors duration-300;
+  }
+}
